@@ -39,11 +39,11 @@
                                 <td>Rp {{ number_format($jab->tunjangan_jabatan, 0, ',', '.') }}</td>
                                 <td>Rp {{ number_format($jab->uang_makan_perhari, 0, ',', '.') }}</td>
                                 <td class="text-center">
-                                <form action="{{ route('jabatan.destroy', $jab->id) }}" method="post" class="d-inline">
+                                <form action="{{ route('jabatan.destroy', $jab->id) }}" method="post" class="d-inline form-delete">
                                     @method('DELETE')
                                     @csrf
                                     <a href="{{ route('jabatan.edit', $jab->id) }}" class="btn btn-md btn-warning">EDIT</a>
-                                    <button type="submit" class="btn btn-md btn-danger" onclick="return confirm('Apakah Anda yakin ingin menghapus data ini?')">HAPUS</button>
+                                    <button type="submit" class="btn btn-md btn-danger btn-delete">HAPUS</button>
                                 </form>
                                 </td>
                             </tr>
@@ -69,6 +69,26 @@
                 "url": "//cdn.datatables.net/plug-ins/1.10.19/i18n/Indonesian.json"
             },
             "order": [[0, "asc"]]
+        });
+
+        $('.btn-delete').on('click', function (e) {
+            e.preventDefault();
+            var form = $(this).closest('form');
+
+            Swal.fire({
+                title: 'Apakah Anda yakin?',
+                text: "Data ini akan dihapus dan tidak dapat dikembalikan!",
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonColor: '#3085d6',
+                cancelButtonColor: '#d33',
+                confirmButtonText: 'Ya, hapus!',
+                cancelButtonText: 'Batal'
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    form.submit();
+                }
+            });
         });
     });
 </script>
